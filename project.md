@@ -35,7 +35,6 @@ weight: 2
 						<li>오케스트레이터 세션 1개 + 포팅 세션 2개를 병렬 운영하고, 세션 간 메시지로 앱 포트·브라우저·시험 계정·DB 쓰기 시간대를 나눠 충돌 방지</li>
 						<li>단계마다 전체 테스트 → 보안감사·코드리뷰 에이전트(병렬) → E2E 화면 시험 에이전트(병렬) → 사실 검증 에이전트 → 사용자 승인 후 커밋</li>
 						<li>경리회계(입금·정산), [담임교사] 화면 71개 + 쓰기 API 64개 이관, [지도교사] 메뉴 진행 중 — 테스트 573개 실패 0</li>
-						<li>매일 밤 구ERP 운영 데이터로 스테이징을 새로 고쳐 같은 계산 결과를 대조하는 병행 운영(그림자) 체계 구축</li>
 						<li>Java 21, Spring Boot 3.5, Thymeleaf, MariaDB 11.4, MSSQL, Redis, ArchUnit, Docker Compose, Playwright, Claude Code (Multi-session · Agents · Skills)</li>
 					</span>
 				</p>

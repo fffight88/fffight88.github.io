@@ -41,13 +41,6 @@ weight: 3
 			<ul class="actions" style="text-align: center;">
 				<li><a href="all_posts.html#모듈-경계와-데이터-소유권" class="button">자세히 보기</a></li>
 			</ul>
-			<header class="major">
-				<h4>병행 운영과 트러블슈팅</h4>
-			</header>
-			<p>실제 업무는 구ERP에서 하고, 신ERP 스테이징은 매일 밤 구ERP 운영 DB(읽기 전용)로 새로 고쳐 같은 계산 결과를 대조하는 그림자 운영. 밤 새로 고침의 외래키 삭제 순서 문제, 인덱스 누락으로 21초 걸리던 화면, 요청 본문 이중 직렬화 등 이관 중 만난 문제를 원인부터 해결.</p>
-			<ul class="actions" style="text-align: center;">
-				<li><a href="all_posts.html#병행-운영과-트러블슈팅" class="button">자세히 보기</a></li>
-			</ul>
 		</div>
 		<br>
 		<h4>Tech Stack</h4>
