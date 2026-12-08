@@ -18,6 +18,7 @@ weight: 3
 		</header>
 		<p><i><b>Claude Code 하네스 번들 인스톨러 — 개발환경 표준화 사이드 프로젝트</b></i></p>
 		<p>머신이 바뀌어도 동일한 AI 코딩 환경을 재현하기 위한 도구. 행동규칙·에이전트·스킬·훅·MCP 설정을 하나의 번들로 묶어, 기존 설정을 덮어쓰지 않고 병합 설치하는 npx 인스톨러</p>
+		<p>※ 개별 기능은 독립 스킬로 분리하여 유료 판매 중이며, 소스는 비공개입니다.</p>
 		<br>
 		<div id="cc-baseline-details" class="spotlights">
 			<header class="major">
@@ -30,14 +31,14 @@ weight: 3
 			<header class="major">
 				<h4>런타임 결함 게이트 (§0 Pre-pass)</h4>
 			</header>
-			<p>정적 리뷰로는 구조적으로 잡히지 않는 결함군(화이트라벨 화면, 미바인딩 핸들러로 인한 <code>ReferenceError</code>, 동작하지 않는 버튼)을 잡기 위해 e2e-tester에 필수 사전검사를 내장. 모든 화면 전환·클릭 후 런타임 불변식(에러 페이지 없음 / 4xx·5xx 없음 / 콘솔 에러 0)을 단언하고, 클릭 가능한 요소를 전수 열거해 관측 가능한 반응이 없으면 FAIL 처리 — 삭제·로그아웃·결제 등 파괴적 컨트롤은 자동 제외.</p>
+			<p>정적 리뷰로는 구조적으로 잡히지 않는 결함군(에러 화면, 동작하지 않는 버튼)을 잡기 위해 e2e-tester에 필수 사전검사를 내장. 화면 전환·클릭마다 에러가 없는지 확인하고, 클릭 가능한 요소를 모두 눌러 반응이 없으면 FAIL 처리.</p>
 			<ul class="actions" style="text-align: center;">
 				<li><a href="all_posts.html#런타임-결함-게이트-설계" class="button">자세히 보기</a></li>
 			</ul>
 			<header class="major">
 				<h4>비파괴 병합 & 자가 진단</h4>
 			</header>
-			<p>사용자의 기존 <code>~/.claude</code> 설정을 보존하는 것이 설계의 제1원칙. 문서는 마커블록 치환, 훅은 <code>_ccBaselineId</code> 기준 중복 수렴, MCP는 키 단위 병합으로 처리하며 설치 전 타임스탬프 백업을 남김. 실제로 세션종료 훅이 23회 중복 등록된 설치 사례를 발견해, 첫 항목만 교체하고 멈추던 병합 로직을 전량 수렴 방식으로 수정하고 <code>--doctor</code>가 중복 등록을 경고하도록 보강.</p>
+			<p>사용자의 기존 <code>~/.claude</code> 설정을 보존하는 것이 설계의 제1원칙. 문서·훅·MCP 설정을 유형별로 다르게 병합하며 설치 전 타임스탬프 백업을 남김. 실제로 세션종료 훅이 23회 중복 등록된 설치 사례를 발견해, 첫 항목만 교체하고 멈추던 병합 로직을 전량 수렴 방식으로 수정하고 <code>--doctor</code>가 중복 등록을 경고하도록 보강.</p>
 			<ul class="actions" style="text-align: center;">
 				<li><a href="all_posts.html#비파괴-병합--자가-진단" class="button">자세히 보기</a></li>
 			</ul>
@@ -53,8 +54,8 @@ weight: 3
 		<h4>Tech Stack</h4>
 		<ul>
 			<li><b>Runtime:</b> Node.js 18+ (외부 의존성 0 — 내장 모듈만 사용)</li>
-			<li><b>CLI:</b> bin/cli.js (인자 파싱), src/install.js (설치 오케스트레이션), src/conflict-checker.js (훅 충돌 감지)</li>
-			<li><b>Merge:</b> 마커블록 마크다운 병합, settings.json 훅 중복제거 병합, mcpServers 키 병합</li>
+			<li><b>CLI:</b> 설치 오케스트레이션, 훅 충돌 감지</li>
+			<li><b>Merge:</b> 문서·훅·MCP 설정 유형별 비파괴 병합</li>
 			<li><b>Templates:</b> CLAUDE.md, memory 16개, agents 5개, commands 4개 (총 33개 파일)</li>
 			<li><b>Integration:</b> Claude Code Hooks, MCP (Playwright ×5 병렬), terminal-notifier</li>
 			<li><b>Scanners:</b> semgrep, gitleaks, trivy (자동 설치)</li>

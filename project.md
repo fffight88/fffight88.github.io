@@ -51,6 +51,7 @@ weight: 2
 						<li>5개 에이전트 파이프라인(design-director → publisher → security-auditor + code-reviewer → e2e-tester) 설계 및 게이트별 책임 경계·중복제거 매트릭스 정의</li>
 						<li>기존 ~/.claude 설정을 덮어쓰지 않는 마커블록 병합 및 훅 ID 중복제거 전략, --dry-run / --doctor / --uninstall 지원</li>
 						<li>Node.js 18+ 기반, 외부 의존성 없이 내장 모듈만으로 구현 (설치 전 타임스탬프 백업 자동 생성)</li>
+						<li>개별 기능을 독립 스킬로 분리하여 유료 판매 중 (소스 비공개)</li>
 					</span>
 				</p>
 				<ul class="actions" style="text-align: center; clear: both;">
