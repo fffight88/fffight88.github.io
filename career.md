@@ -24,6 +24,19 @@ weight: 1
 				<h1>Career</h1>
 			</header>
 			<div>
+				<h4>이지수능교육 신ERP 이관 외주 프로젝트</h4>
+				<p>
+					<span class="image left"><img src="{% link assets/images/new_erp.png %}" alt="" /></span>
+					<span>
+						<li>2026년 11월부터 진행 중</li>
+						<li>수능·입시 교육업체로, 회원(학생·학부모)·수업·입금/정산·담임 상담 업무를 사내 ERP로 운영</li>
+						<li>주요업무: Classic ASP + MSSQL 기반 구ERP를 Spring Boot + MariaDB 신ERP로 이관 (분석·설계·개발·테스트·데이터 이관)</li>
+						<li>Claude Code 오케스트레이터 세션과 포팅 세션 2개로 구성한 AI 에이전트 팀으로 1인 개발 진행</li>
+					</span>
+				</p>
+			</div>
+			<hr>
+			<div>
 				<h4>TOSconsulting 외주 프로젝트</h4>
 				<p>
 					<span class="image left"><img src="{% link assets/images/pic17.png %}" alt="" /></span>

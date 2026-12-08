@@ -10,6 +10,61 @@ weight: 3
 <!-- Main -->
 <div id="main">
 
+<!-- New ERP -->
+<section id="new-erp">
+	<div class="inner">
+		<header class="major">
+			<h2>신ERP 이관</h2>
+		</header>
+		<p><i><b>교육업체 사내 ERP 이관 — AI 에이전트 팀으로 진행하는 1인 외주 개발 (Multi-session Orchestration)</b></i></p>
+		<p>Classic ASP + MSSQL로 오래 운영해 온 사내 ERP를 Spring Boot + MariaDB 신ERP로 옮기는 프로젝트. 업무 규칙이 저장 프로시저와 화면 소스에 흩어져 있고 회원·수업·회계가 같은 테이블을 함께 써서 부서별 단계 전환이 불가능한 상황에서, 구ERP 화면·업무를 그대로 보존하며 이관</p>
+		<br>
+		<div id="new-erp-details" class="spotlights">
+			<header class="major">
+				<h4>멀티 세션 에이전트 팀 운영</h4>
+			</header>
+			<p>오케스트레이터 세션이 작업 배분·조율·사용자 결정을 맡고, 포팅 세션 2개가 각각 밤 새로 고침·스테이징 시험과 [지도교사] 메뉴 포팅을 병렬로 진행. 세션끼리 메시지로 <b>앱 포트·브라우저 세션·시험 계정·DB 쓰기 시간대</b>를 나눠 서로의 작업을 깨뜨리지 않도록 운영. 하네스는 직접 만든 cc-baseline 사용.</p>
+			<ul class="actions" style="text-align: center;">
+				<li><a href="all_posts.html#멀티-세션-에이전트-팀-운영" class="button">자세히 보기</a></li>
+			</ul>
+			<header class="major">
+				<h4>단계별 검증 관문과 사실 검증</h4>
+			</header>
+			<p>단계가 끝날 때마다 전체 테스트 → 보안감사·코드리뷰 에이전트 병렬 리뷰 → E2E 화면 시험 에이전트 병렬 실행 → <b>fact-auditor 독립 사실 검증</b> → 사용자 승인 순으로 통과해야 커밋. 사실 검증 단계에는 검증자를 시험하는 거짓 항목을 섞어 넣어, 검증자가 근거 없이 통과시키는지까지 확인.</p>
+			<ul class="actions" style="text-align: center;">
+				<li><a href="all_posts.html#단계별-검증-관문과-사실-검증" class="button">자세히 보기</a></li>
+			</ul>
+			<header class="major">
+				<h4>모듈 경계와 데이터 소유권</h4>
+			</header>
+			<p>신ERP를 global·payment(입금)·settle(정산)·counsel(담임교사)·tutor(지도교사) 등 모듈로 나누고, 의존 방향을 하류→상류 한 방향으로 고정해 <b>ArchUnit 테스트</b>가 강제. 테이블마다 주인 모듈을 1개로 정한 소유권 목록을 두어 위반 시 테스트 실패. 회계 DB는 입금과 정산을 분리하고 정산→입금 한 방향만 참조.</p>
+			<ul class="actions" style="text-align: center;">
+				<li><a href="all_posts.html#모듈-경계와-데이터-소유권" class="button">자세히 보기</a></li>
+			</ul>
+			<header class="major">
+				<h4>병행 운영과 트러블슈팅</h4>
+			</header>
+			<p>실제 업무는 구ERP에서 하고, 신ERP 스테이징은 매일 밤 구ERP 운영 DB(읽기 전용)로 새로 고쳐 같은 계산 결과를 대조하는 그림자 운영. 밤 새로 고침의 외래키 삭제 순서 문제, 인덱스 누락으로 21초 걸리던 화면, 요청 본문 이중 직렬화 등 이관 중 만난 문제를 원인부터 해결.</p>
+			<ul class="actions" style="text-align: center;">
+				<li><a href="all_posts.html#병행-운영과-트러블슈팅" class="button">자세히 보기</a></li>
+			</ul>
+		</div>
+		<br>
+		<h4>Tech Stack</h4>
+		<ul>
+			<li><b>Backend:</b> Java 21, Spring Boot 3.5, Gradle</li>
+			<li><b>Frontend:</b> Thymeleaf 서버 렌더링</li>
+			<li><b>Database:</b> MariaDB 11.4 (신ERP), MSSQL (구ERP 원본), Redis</li>
+			<li><b>Infra:</b> Docker Compose (Colima) — MariaDB · Redis · S3 호환 저장소 · MSSQL</li>
+			<li><b>Architecture Test:</b> ArchUnit (모듈 의존 방향 · 테이블 소유권)</li>
+			<li><b>AI:</b> Claude Code 멀티 세션, cc-baseline 하네스 (security-auditor · code-reviewer · e2e-tester · fact-auditor), Playwright</li>
+		</ul>
+
+		<h4>개발기간</h4>
+		<p>2026년 11월 ~ 진행 중</p>
+	</div>
+</section>
+
 <!-- cc-baseline -->
 <section id="cc-baseline">
 	<div class="inner">

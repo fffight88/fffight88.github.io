@@ -24,6 +24,27 @@ weight: 2
 				<h1>Project</h1>
 			</header>
 			<div>
+				<h2>교육업체 사내 ERP 이관 — 구ERP(Classic ASP) → 신ERP(Spring Boot)</h2>
+			</div>
+			<div>
+				<h4>AI 에이전트 팀(오케스트레이터 + 포팅 세션)으로 진행 중인 레거시 ERP 이관 외주</h4>
+				<p>
+					<span class="image left"><img src="{% link assets/images/new_erp.png %}" alt="" /></span>
+					<span>
+						<li>Classic ASP + MSSQL 사내 ERP(화면 소스 3,000개 이상, 저장 프로시저 566개)를 Spring Boot + MariaDB 신ERP로 이관 — 구ERP 메뉴·화면·업무 규칙을 그대로 보존</li>
+						<li>오케스트레이터 세션 1개 + 포팅 세션 2개를 병렬 운영하고, 세션 간 메시지로 앱 포트·브라우저·시험 계정·DB 쓰기 시간대를 나눠 충돌 방지</li>
+						<li>단계마다 전체 테스트 → 보안감사·코드리뷰 에이전트(병렬) → E2E 화면 시험 에이전트(병렬) → 사실 검증 에이전트 → 사용자 승인 후 커밋</li>
+						<li>경리회계(입금·정산), [담임교사] 화면 71개 + 쓰기 API 64개 이관, [지도교사] 메뉴 진행 중 — 테스트 573개 실패 0</li>
+						<li>매일 밤 구ERP 운영 데이터로 스테이징을 새로 고쳐 같은 계산 결과를 대조하는 병행 운영(그림자) 체계 구축</li>
+						<li>Java 21, Spring Boot 3.5, Thymeleaf, MariaDB 11.4, MSSQL, Redis, ArchUnit, Docker Compose, Playwright, Claude Code (Multi-session · Agents · Skills)</li>
+					</span>
+				</p>
+				<ul class="actions" style="text-align: center; clear: both;">
+					<li><a href="engineering.html#new-erp" class="button">기술 포트폴리오 보러 가기</a></li>
+				</ul>
+			</div>
+			<hr>
+			<div>
 				<h2>한국어능력시험 학습 플랫폼 masterTOPIK 관리자페이지 풀스택 개발</h2>
 			</div>
 			<div>
